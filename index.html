@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3×3 将棋パズル</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>3×3 将棋パズル</h1>
+    <p class="subtitle">駒を上向きに動かして、上下の「金」と「歩」を入れ替えよう</p>
+
+    <!-- ステータス表示 -->
+    <section class="status-bar" aria-label="ゲームステータス">
+      <div class="status-item">
+        <span class="status-label">手数</span>
+        <span id="move-count" class="status-value">0</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Undo回数</span>
+        <span id="undo-count" class="status-value">0</span>
+      </div>
+    </section>
+
+    <!-- 手詰まりなどのメッセージ表示 -->
+    <div id="message-area" class="message-area" role="status" aria-live="polite"></div>
+
+    <!-- 3×3 盤面 -->
+    <section class="board-wrapper">
+      <div id="board" class="board" role="grid" aria-label="3×3将棋盤"></div>
+    </section>
+
+    <!-- 操作ボタン -->
+    <section class="controls">
+      <button id="undo-btn" type="button" class="btn btn-secondary" disabled>1手戻す (Undo)</button>
+      <button id="reset-btn" type="button" class="btn btn-danger">リセット</button>
+    </section>
+
+    <!-- 目標配置のミニガイド -->
+    <section class="goal-guide">
+      <h2>目標配置</h2>
+      <div class="mini-board" aria-label="目標配置：上段に歩、中段左右に銀、下段に金">
+        <span>歩</span><span>歩</span><span>歩</span>
+        <span>銀</span><span></span><span>銀</span>
+        <span>金</span><span>金</span><span>金</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- クリアモーダル -->
+  <div id="clear-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h2 id="modal-title">クリアおめでとうございます！</h2>
+      <p class="modal-stats">
+        手数: <strong id="final-moves">0</strong> 手<br>
+        Undo回数: <strong id="final-undos">0</strong> 回
+      </p>
+      <div class="modal-actions">
+        <button id="modal-replay-btn" type="button" class="btn btn-primary">もう一度遊ぶ</button>
+        <a id="share-x-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-x">Xでシェア</a>
+        <button id="modal-close-btn" type="button" class="btn btn-secondary">盤面を見る</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
